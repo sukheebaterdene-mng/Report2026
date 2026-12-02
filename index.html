@@ -2751,23 +2751,16 @@
                 </div>
             `).join('');
 
-            // Objectives view header & Task filter counts
+            // Objectives view header & Objective Dropdown
             document.getElementById('objectivesViewTitle').textContent = `Стратегийн ${OBJECTIVES.length} зорилтын биелэлт`;
             document.getElementById('objectivesAvgBadge').textContent = `Дундаж: ${stats.displayAvgNum}%`;
 
-            document.getElementById('btn-pct-all').textContent = `Бүгд (${stats.total})`;
-            document.getElementById('btn-pct-100').textContent = `100% (${stats.fullCount})`;
-            document.getElementById('btn-pct-90').textContent = `90% (${stats.pct90Count})`;
-            document.getElementById('btn-pct-70-80').textContent = `70%–80% (${stats.pct7080Count})`;
-            document.getElementById('btn-pct-50').textContent = `≤ 60% (${stats.pctLowCount})`;
-            document.getElementById('btn-pct-with-photos').innerHTML = `<span>📷</span> Зурагтай (${stats.withPhotosCount})`;
-
-            // Objective Dropdown
             const select = document.getElementById('objectiveSelect');
-            const prevVal = select.value || 'all';
+            const prevVal = objectiveFilter || select.value || 'all';
             select.innerHTML = `<option value="all">Бүх зорилт (1–${OBJECTIVES.length})</option>` +
                 OBJECTIVES.map(o => `<option value="${o.id}">${escapeHtml(o.code)}: ${escapeHtml(o.shortName || o.title.slice(0, 28))}</option>`).join('');
             select.value = prevVal;
+            updateTaskFilterPills();
         }
 
         function renderObjectivesWaveChart() {
@@ -3050,7 +3043,59 @@
 
         function setObjectiveFilter(objVal) {
             objectiveFilter = objVal;
+            updateTaskFilterPills();
             renderTasks();
+        }
+
+        function updateTaskFilterPills() {
+            // Scope tasks by currently selected objective (and search query if active)
+            const scoped = TASKS.filter(task => {
+                if (objectiveFilter !== 'all' && String(task.objId) !== String(objectiveFilter)) return false;
+                if (searchQuery) {
+                    const haystack = `${task.code} ${task.title} ${task.implementation} ${task.indicator}`.toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            const counts = {
+                'all': scoped.length,
+                '100': scoped.filter(t => Number(t.percent) === 100).length,
+                '90': scoped.filter(t => Number(t.percent) >= 85 && Number(t.percent) < 100).length,
+                '70-80': scoped.filter(t => Number(t.percent) >= 65 && Number(t.percent) < 85).length,
+                '50': scoped.filter(t => Number(t.percent) < 65).length,
+                'with-photos': scoped.filter(t => getTaskImages(t).length > 0).length
+            };
+
+            const labels = {
+                'all': `Бүгд (${counts['all']})`,
+                '100': `100% (${counts['100']})`,
+                '90': `90% (${counts['90']})`,
+                '70-80': `70%–80% (${counts['70-80']})`,
+                '50': `≤ 60% (${counts['50']})`,
+                'with-photos': `<span>📷</span> Зурагтай (${counts['with-photos']})`
+            };
+
+            // If active filter pill has 0 matching items under the newly chosen objective, reset to 'all'
+            if (percentFilter !== 'all' && percentFilter !== 'ongoing' && (counts[percentFilter] || 0) === 0) {
+                percentFilter = 'all';
+            }
+
+            Object.keys(counts).forEach(key => {
+                const btn = document.getElementById(`btn-pct-${key}`);
+                if (!btn) return;
+                if (key === 'with-photos') {
+                    btn.innerHTML = labels[key];
+                } else {
+                    btn.textContent = labels[key];
+                }
+                // Hide empty filter pills (except "Бүгд") so only relevant filters for the selected objective appear
+                if (key !== 'all') {
+                    btn.classList.toggle('hidden', counts[key] === 0);
+                }
+            });
+
+            updatePercentButtons();
         }
 
         function updatePercentButtons() {
@@ -3117,6 +3162,8 @@
         // RENDER ALL TASKS WITH PHOTO COVERS (VIEW 3)
         // =========================================================================
         function renderTasks() {
+            updateTaskFilterPills();
+
             const filtered = TASKS.filter(task => {
                 if (objectiveFilter !== 'all' && String(task.objId) !== objectiveFilter) return false;
 
