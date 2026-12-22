@@ -991,10 +991,10 @@
     <div class="glass-shell w-full max-w-[1440px] rounded-[24px] md:rounded-[30px] overflow-hidden flex flex-col lg:flex-row min-h-[860px]">
 
         <!-- Left Sidebar Navigation -->
-        <aside class="glass-sidebar w-full lg:w-[265px] shrink-0 p-4 sm:p-6 flex flex-col justify-between">
+        <aside class="glass-sidebar w-full lg:w-[265px] shrink-0 p-4 sm:p-5 flex flex-col justify-start">
             <div>
                 <!-- Brand Logo (Official ИНЕГ Emblem) -->
-                <div class="flex items-center justify-between lg:justify-start gap-2.5 mb-6 lg:mb-8 px-1">
+                <div class="flex items-center justify-between lg:justify-start gap-2.5 mb-5 lg:mb-6 px-1">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-14 h-10 rounded-xl bg-white/95 border border-white flex items-center justify-center px-1.5 shadow-md shadow-indigo-500/15 shrink-0">
                             <svg class="w-full h-full" aria-label="ИНЕГ лого"><use href="#ineg-logo"/></svg>
@@ -1075,8 +1075,28 @@
                 </nav>
             </div>
 
-            <!-- Sidebar Bottom Official Summary Card -->
-            <div class="hidden lg:block mt-8 space-y-3">
+            <!-- Sidebar QR & Official Summary Cards (kept high directly below navigation) -->
+            <div class="hidden lg:block mt-4 space-y-3">
+                <!-- Sidebar Share QR Code Card -->
+                <div id="sidebarQrCard" class="glass-card rounded-2xl p-3.5 text-center space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-700">Тайлангийн QR</span>
+                        <button onclick="openQrModal()" title="Томруулж харах" class="text-[10px] font-bold text-indigo-600 hover:underline">
+                            Томруулах &nearr;
+                        </button>
+                    </div>
+                    <div onclick="openQrModal()" title="Дарж томруулна уу" class="cursor-pointer mx-auto w-[124px] h-[124px] p-1.5 rounded-xl bg-white border border-indigo-100 shadow-sm flex items-center justify-center hover:shadow-md transition">
+                        <div id="sidebarQrCode" class="w-[110px] h-[110px] flex items-center justify-center"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 leading-tight">Утсаар уншуулж тайланг шууд нээнэ үү</p>
+                    <button id="btnCopyShareUrl" onclick="copyShareUrl()" class="w-full py-1.5 px-2.5 rounded-xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Холбоос хуулах</span>
+                    </button>
+                </div>
+
                 <div class="glass-card rounded-2xl p-4">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Тайлангийн статус</span>
@@ -1090,26 +1110,6 @@
                         <span class="text-slate-500">Нийт үнэлгээ:</span>
                         <span id="sidebarAvgScore" class="font-bold text-indigo-700 text-sm">89.0%</span>
                     </div>
-                </div>
-
-                <!-- Sidebar Share QR Code Card -->
-                <div id="sidebarQrCard" class="glass-card rounded-2xl p-3.5 text-center space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Тайлангийн QR</span>
-                        <button onclick="openQrModal()" title="Томруулж харах" class="text-[10px] font-bold text-indigo-600 hover:underline">
-                            Томруулах &nearr;
-                        </button>
-                    </div>
-                    <div onclick="openQrModal()" title="Дарж томруулна уу" class="cursor-pointer mx-auto w-[132px] h-[132px] p-2 rounded-xl bg-white border border-indigo-100 shadow-sm flex items-center justify-center hover:shadow-md transition">
-                        <div id="sidebarQrCode" class="w-[116px] h-[116px] flex items-center justify-center"></div>
-                    </div>
-                    <p class="text-[10px] text-slate-500 leading-tight">Утсаар уншуулж тайланг шууд нээнэ үү</p>
-                    <button id="btnCopyShareUrl" onclick="copyShareUrl()" class="w-full py-1.5 px-2.5 rounded-xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                        </svg>
-                        <span>Холбоос хуулах</span>
-                    </button>
                 </div>
 
                 <!-- Live Sheet Sync Status Pill -->
@@ -1161,6 +1161,13 @@
                             class="w-full sm:w-64 pl-9 pr-4 py-2 rounded-xl bg-white/75 border border-white/90 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm"
                         >
                     </div>
+
+                    <button onclick="openQrModal()" title="Тайлангийн QR код харах" class="p-2.5 rounded-xl bg-white/75 hover:bg-white border border-white/90 text-indigo-700 shadow-sm transition flex items-center gap-1.5 text-xs font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h2m2 0h2m-6 3h6m-4-6h4"/>
+                        </svg>
+                        <span class="hidden sm:inline">QR код</span>
+                    </button>
 
                     <button onclick="switchTab('presentation')" title="Танилцуулга горим" class="p-2.5 rounded-xl bg-white/75 hover:bg-white border border-white/90 text-indigo-600 shadow-sm transition flex items-center gap-1.5 text-xs font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -3020,8 +3027,8 @@
                                 : `<div class="w-9 h-9 rounded-full ${hlBadgeStyles[idx % hlBadgeStyles.length]} flex items-center justify-center font-bold text-[11px] shrink-0">${escapeHtml(badgeText.slice(0, 5))}</div>`
                             }
                             <div class="min-w-0">
-                                <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${escapeHtml(t.title)}</p>
-                                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(summary)}</p>
+                                <p class="text-sm sm:text-[15px] font-bold text-slate-800 leading-snug line-clamp-2">${escapeHtml(t.title)}</p>
+                                <p class="text-xs sm:text-[13px] text-slate-600 leading-snug line-clamp-2 mt-0.5">${escapeHtml(summary)}</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
@@ -3297,7 +3304,7 @@
             }).join('');
 
             return `
-                <svg class="w-full ${heightClass}" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
+                <svg class="w-full ${heightClass} block mx-auto" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
                     <defs>
                         <linearGradient id="${docInGradId}" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#3b82f6"/>
@@ -3547,7 +3554,7 @@
             }).join('');
 
             return `
-                <svg class="w-full ${heightClass}" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
+                <svg class="w-full ${heightClass} block mx-auto" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
                     <defs>
                         <linearGradient id="${uid}_g26" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="${cfg.c26a}"/>
@@ -3669,7 +3676,7 @@
                 `;
             }).join('');
 
-            return `<svg class="w-full ${heightClass}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${bars}</svg>`;
+            return `<svg class="w-full ${heightClass} block mx-auto" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${bars}</svg>`;
         }
 
         function setAviationChartMetric(metric) {
@@ -3798,7 +3805,7 @@
             }).join('');
 
             return `
-                <svg class="w-full ${heightClass}" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
+                <svg class="w-full ${heightClass} block mx-auto" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
                     <defs>
                         <linearGradient id="${gradId1}" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="${cfg.c1a}"/>
@@ -5103,7 +5110,11 @@
                 const studyLeave = Math.max(0, Number(SETTINGS.staffStudyLeave) || 0);
                 const occupied = active + maternity + studyLeave;
                 const vacancy = approved > occupied ? (approved - occupied) : 0;
-                const fillPct = approved > 0 ? Math.round((occupied / approved) * 100) : 0;
+                const activePct = approved > 0 ? Math.round((active / approved) * 100) : 0;
+                const workloadPct = (active > 0 && approved > active) ? Math.round((approved / active) * 100) : 100;
+                const pctBadgeCls = activePct < 80
+                    ? 'bg-rose-100 border-rose-200 text-rose-800'
+                    : (activePct < 95 ? 'bg-amber-100 border-amber-200 text-amber-900' : 'bg-emerald-100 border-emerald-200 text-emerald-800');
                 const note = String(SETTINGS.staffNote || '').trim();
                 const items = [
                     {
@@ -5147,7 +5158,12 @@
                                 <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 Газрын орон тооны мэдээлэл
                             </span>
-                            ${approved > 0 ? `<span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-extrabold">Орон тооны хангалт: ${fillPct}%</span>` : ''}
+                            ${approved > 0 ? `
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-3 py-1 rounded-full ${pctBadgeCls} border text-xs font-extrabold">Бодит ажиллаж буй: ${activePct}% (${active}/${approved})</span>
+                                    ${workloadPct > 100 ? `<span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold shadow-sm">1 хүнд ногдох ачаалал: ${workloadPct}%</span>` : ''}
+                                </div>
+                            ` : ''}
                         </div>
                         <div class="grid ${gridCols} gap-3">
                             ${items.map(it => `
@@ -5385,7 +5401,7 @@
                                         <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Явсан</span>
                                     </div>
                                 </div>
-                                ${buildDocsMonthlyBarSvg('h-44')}
+                                ${buildDocsMonthlyBarSvg('h-auto max-h-[42vh] min-h-[180px]')}
                             </div>
                         </div>
                     `
@@ -5449,7 +5465,7 @@
                                         ${renderYoYBadge(avTotals.paxTotal, avPrev25.paxTotal, true)}
                                     </div>
                                 </div>
-                                ${buildAviationYoYMonthlySvg('pax', 'h-44')}
+                                ${buildAviationYoYMonthlySvg('pax', 'h-auto max-h-[44vh] min-h-[190px]')}
                             </div>
 
                             ${AVIATION_CUSTOM_METRICS.length > 0 ? `
@@ -5504,7 +5520,7 @@
                                                 <span class="flex items-center gap-1 text-sky-700"><span class="w-2 h-2 rounded-sm bg-sky-600 inline-block"></span> 2026</span>
                                             </div>
                                         </div>
-                                        ${buildAviationYoYMonthlySvg('airspace', 'h-36')}
+                                        ${buildAviationYoYMonthlySvg('airspace', 'h-auto max-h-[28vh] min-h-[145px]')}
                                     </div>
 
                                     <div class="p-3.5 rounded-2xl bg-white/85 border border-white">
@@ -5512,7 +5528,7 @@
                                             <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-700">2019–2026* олон жилийн өсөлт (Зорчигч)</h3>
                                             <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">2019-өөс ${calcYoYPct(avTotals.paxTotal, 1621571).text}</span>
                                         </div>
-                                        ${buildAviationMultiYearSvg('pax', 'h-24')}
+                                        ${buildAviationMultiYearSvg('pax', 'h-auto max-h-[20vh] min-h-[105px]')}
                                     </div>
                                 </div>
                             </div>
@@ -5846,20 +5862,20 @@
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
                         ${hasHighlights ? `
-                            <div class="${hlColClass} p-4 rounded-2xl bg-white/80 border border-white space-y-2">
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600">Гол хүрсэн үр дүн, онцлох ажлууд</h3>
-                                <ul class="${manyTasks ? 'grid grid-cols-1 md:grid-cols-2 gap-1.5' : 'space-y-1.5'} text-xs text-slate-700 leading-snug">
+                            <div class="${hlColClass} p-4 sm:p-5 rounded-2xl bg-white/85 border border-white space-y-3">
+                                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-indigo-600">Гол хүрсэн үр дүн, онцлох ажлууд</h3>
+                                <ul class="${manyTasks ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5' : 'space-y-2.5'} text-sm sm:text-[15px] lg:text-base text-slate-800 leading-relaxed font-medium">
                                     ${objHighlightedTasks.map(t => `
-                                        <li onclick="openTaskModal('${escapeHtml(t.code)}')" class="cursor-pointer flex items-start gap-2 p-2 rounded-xl bg-amber-50/45 hover:bg-amber-50 border border-amber-100/80 transition">
-                                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">★</span>
-                                            <span class="flex-1"><strong class="text-indigo-700">${escapeHtml(t.code)}</strong> ${escapeHtml(t.highlightSummary || t.title)} <span class="ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${getPercentBadgeClass(Number(t.percent))}">${t.percent}%</span></span>
+                                        <li onclick="openTaskModal('${escapeHtml(t.code)}')" class="cursor-pointer flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-50/55 hover:bg-amber-50 border border-amber-200/80 transition shadow-sm">
+                                            <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">★</span>
+                                            <span class="flex-1"><strong class="text-indigo-700 font-extrabold">${escapeHtml(t.code)}</strong> ${escapeHtml(t.highlightSummary || t.title)} <span class="ml-1.5 px-2 py-0.5 rounded-md text-xs font-extrabold ${getPercentBadgeClass(Number(t.percent))}">${t.percent}%</span></span>
                                         </li>
                                     `).join('')}
                                     ${manualHighlights.map((item, hIdx) => `
-                                        <li onclick="openObjectiveHighlightItem(${obj.id}, ${hIdx})" class="cursor-pointer group flex items-start gap-2 p-2 rounded-xl bg-indigo-50/35 hover:bg-indigo-50/80 border border-indigo-100/70 transition" title="Дарж дэлгэрэнгүй үзэх">
-                                            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">✓</span>
+                                        <li onclick="openObjectiveHighlightItem(${obj.id}, ${hIdx})" class="cursor-pointer group flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-indigo-50/45 hover:bg-indigo-50/85 border border-indigo-200/75 transition shadow-sm" title="Дарж дэлгэрэнгүй үзэх">
+                                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
                                             <span class="flex-1 group-hover:text-indigo-900 transition">${escapeHtml(item)}</span>
-                                            <span class="text-[10px] font-bold text-indigo-400 opacity-0 group-hover:opacity-100 transition shrink-0 mt-0.5">&nearr;</span>
+                                            <span class="text-xs font-bold text-indigo-400 opacity-0 group-hover:opacity-100 transition shrink-0 mt-0.5">&nearr;</span>
                                         </li>
                                     `).join('')}
                                 </ul>
