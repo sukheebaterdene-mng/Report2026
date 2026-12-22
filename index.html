@@ -5533,35 +5533,77 @@
 
             if (visibleExtraTasks.length > 0) {
                 const extraAvg = (visibleExtraTasks.reduce((s, t) => s + Number(t.percent || 0), 0) / visibleExtraTasks.length).toFixed(1);
-                slides.push({
-                    navTitle: `${slides.length + 1}. Нэмэлт ажлууд`,
-                    render: () => `
-                        <div class="space-y-4">
-                            <div class="flex items-start justify-between gap-3">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Төлөвлөгөөнөөс гадуурх ажлууд</span>
-                                    <h2 class="text-2xl font-extrabold text-slate-800 mt-1">Нэмэлт ажлуудын гүйцэтгэл</h2>
-                                </div>
-                                <div class="px-4 py-2 rounded-2xl bg-amber-500 text-white text-center shrink-0">
-                                    <span class="text-[10px] uppercase block text-amber-100">Нийт ${visibleExtraTasks.length} ажил</span>
-                                    <span class="text-2xl font-extrabold">${extraAvg}%</span>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                ${visibleExtraTasks.slice(0, 6).map(item => `
-                                    <div onclick="openExtraTaskModal('${escapeHtml(item.id)}')" class="cursor-pointer p-3.5 rounded-2xl bg-white/85 border border-white flex flex-col justify-between gap-1.5 hover:bg-white transition">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <span class="text-[10px] font-bold text-indigo-700 truncate">№${escapeHtml(item.num)} • ${escapeHtml(item.unit || 'ТЗГ')}</span>
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${getPercentBadgeClass(Number(item.percent))}">${escapeHtml(item.percent)}%</span>
-                                        </div>
-                                        <p class="text-xs font-bold text-slate-800 line-clamp-2">${escapeHtml(item.title)}</p>
-                                        <p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(item.description)}</p>
+                const extraPerPage = 6;
+                const totalExtraPages = Math.ceil(visibleExtraTasks.length / extraPerPage);
+                for (let ep = 0; ep < totalExtraPages; ep++) {
+                    const chunk = visibleExtraTasks.slice(ep * extraPerPage, (ep + 1) * extraPerPage);
+                    const pageTag = totalExtraPages > 1 ? ` (${ep + 1}/${totalExtraPages})` : '';
+                    const slidePhotos = [];
+                    chunk.forEach(item => {
+                        getTaskImages(item).forEach((img, idx) => {
+                            slidePhotos.push({ itemId: item.id, imgIdx: idx, url: img.url, caption: img.caption || `№${item.num} ${item.title}` });
+                        });
+                    });
+                    slides.push({
+                        navTitle: `${slides.length + 1}. Нэмэлт ажлууд${pageTag}`,
+                        render: () => `
+                            <div class="space-y-3.5">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Төлөвлөгөөнөөс гадуурх ажлууд${pageTag}</span>
+                                        <h2 class="text-2xl font-extrabold text-slate-800 mt-0.5">Нэмэлт ажлуудын гүйцэтгэл</h2>
                                     </div>
-                                `).join('')}
+                                    <div class="px-4 py-2 rounded-2xl bg-amber-500 text-white text-center shrink-0">
+                                        <span class="text-[10px] uppercase block text-amber-100">Нийт ${visibleExtraTasks.length} ажил</span>
+                                        <span class="text-2xl font-extrabold">${extraAvg}%</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    ${chunk.map(item => {
+                                        const imgs = getTaskImages(item);
+                                        return `
+                                            <div onclick="openExtraTaskModal('${escapeHtml(item.id)}')" class="cursor-pointer p-3.5 rounded-2xl bg-white/85 border border-white flex items-start gap-3 hover:bg-white transition">
+                                                ${imgs.length > 0 ? `
+                                                    <div class="relative w-20 h-16 rounded-xl overflow-hidden bg-slate-100 border border-white shadow-sm shrink-0">
+                                                        <img referrerpolicy="no-referrer" src="${escapeHtml(normalizeImageUrl(imgs[0].url, 400))}" onerror="handleImgFallback(this,'${escapeHtml(imgs[0].url)}')" alt="" class="w-full h-full object-cover">
+                                                        ${imgs.length > 1 ? `<span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-slate-900/75 text-white text-[9px] font-bold">+${imgs.length - 1}</span>` : ''}
+                                                    </div>
+                                                ` : ''}
+                                                <div class="min-w-0 flex-1 flex flex-col justify-between gap-1">
+                                                    <div class="flex items-center justify-between gap-2">
+                                                        <span class="text-[10px] font-bold text-indigo-700 truncate">№${escapeHtml(item.num)} • ${escapeHtml(item.unit || 'ТЗГ')}</span>
+                                                        <div class="flex items-center gap-1 shrink-0">
+                                                            ${imgs.length > 0 ? `<span class="text-[10px] text-pink-600 font-bold">📷${imgs.length}</span>` : ''}
+                                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${getPercentBadgeClass(Number(item.percent))}">${escapeHtml(item.percent)}%</span>
+                                                        </div>
+                                                    </div>
+                                                    <p class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">${escapeHtml(item.title)}</p>
+                                                    ${item.description ? `<p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(item.description)}</p>` : ''}
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                                ${slidePhotos.length > 0 ? `
+                                    <div class="p-3.5 rounded-2xl bg-white/80 border border-white">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700">📷 Хавсаргасан гэрэл зургууд (${slidePhotos.length})</h3>
+                                            <span class="text-[11px] text-slate-400">Зураг дээр дарж томруулна уу</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                            ${slidePhotos.slice(0, 4).map((p, idx) => `
+                                                <div onclick="openLightboxForExtra('${escapeHtml(p.itemId)}', ${p.imgIdx})" class="cursor-pointer group relative rounded-xl overflow-hidden h-24 bg-slate-100 border border-white shadow-sm">
+                                                    <img referrerpolicy="no-referrer" src="${escapeHtml(normalizeImageUrl(p.url, 600))}" onerror="handleImgFallback(this,'${escapeHtml(p.url)}')" alt="" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                                    ${idx === 3 && slidePhotos.length > 4 ? `<div class="absolute inset-0 bg-slate-900/55 flex items-center justify-center text-white font-bold text-sm">+${slidePhotos.length - 4}</div>` : ''}
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
                             </div>
-                        </div>
-                    `
-                });
+                        `
+                    });
+                }
             }
 
             // Dedicated Slide(s): Шийдвэрлүүлэх асуудлууд (added from Admin)
